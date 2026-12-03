@@ -13,6 +13,7 @@ COPY questionnaire.html /usr/share/nginx/html/
 COPY questionnaire-atelier.html /usr/share/nginx/html/
 COPY followup.html /usr/share/nginx/html/
 COPY questionnaire-lvbg.html /usr/share/nginx/html/
+COPY questionnaire-lvbg-bilan.html /usr/share/nginx/html/
 COPY quizzes_email.json /usr/share/nginx/html/
 COPY assets /usr/share/nginx/html/assets
 

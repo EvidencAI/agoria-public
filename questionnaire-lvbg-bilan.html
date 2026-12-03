@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan formation IA : Benoit Gauthier</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fond:#1a1a2e;--fond-light:#222240;--corail:#E07A5F;--corail-light:#e8967f;
+  --blanc:#f0f0f0;--gris:#a0a0b8;--bleu-subtil:#3a3a5c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--blanc);font-family:'DM Sans',sans-serif;font-size:1rem;line-height:1.7}
+.wrap{max-width:760px;margin:0 auto;padding:56px 24px 96px;position:relative}
+.wrap::before{content:'';position:absolute;top:-80px;right:-120px;width:520px;height:520px;background:radial-gradient(circle,rgba(224,122,95,0.08) 0%,transparent 70%);pointer-events:none;z-index:0}
+.wrap>*{position:relative;z-index:1}
+.logo{font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;letter-spacing:.3px;margin-bottom:36px}
+.logo span{color:var(--corail)}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--corail);border:1px solid rgba(224,122,95,0.3);padding:6px 14px;border-radius:20px;margin-bottom:20px}
+h1{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(2rem,4.5vw,2.8rem);line-height:1.2;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--corail)}
+.lead{color:var(--gris);font-size:1.05rem;max-width:640px}
+.meta-row{display:flex;flex-wrap:wrap;gap:28px;margin:28px 0 8px}
+.meta-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gris)}
+.meta-value{font-weight:600}
+.note{padding:16px 20px;background:rgba(224,122,95,0.04);border-left:3px solid var(--corail);border-radius:0 8px 8px 0;font-size:.92rem;color:var(--gris);margin-top:28px}
+.note strong{color:var(--blanc)}
+.progress{position:sticky;top:0;background:rgba(26,26,46,.94);backdrop-filter:blur(6px);padding:14px 0 12px;margin:36px 0 8px;z-index:5}
+.progress-bar{height:3px;background:var(--bleu-subtil);border-radius:2px;overflow:hidden}
+.progress-bar div{height:100%;width:0;background:var(--corail);transition:width .3s}
+.progress-txt{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gris);letter-spacing:1px;margin-top:6px}
+section.bloc{margin-top:40px}
+.bonjour{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:6px;min-height:0}
+.apercu{display:none;margin-top:20px}
+.apercu.on{display:block}
+.bloc-label{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--corail);margin-bottom:6px}
+h2{font-family:'Playfair Display',serif;font-weight:600;font-size:1.6rem;margin-bottom:18px}
+.q{background:var(--fond-light);border:1px solid var(--bleu-subtil);border-radius:16px;padding:24px 24px 20px;margin-bottom:16px;transition:border-color .3s}
+.q:focus-within{border-color:rgba(224,122,95,0.5)}
+.q-title{font-weight:600;font-size:1.02rem;margin-bottom:4px}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--corail);margin-right:8px}
+.q-help{color:var(--gris);font-size:.88rem;margin-bottom:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt label{display:inline-block;padding:9px 16px;border:1px solid var(--bleu-subtil);border-radius:8px;font-size:.93rem;color:var(--blanc);cursor:pointer;transition:border-color .2s,background .2s;user-select:none}
+.opt label:hover{border-color:rgba(224,122,95,0.4)}
+.opt input:checked+label{border-color:var(--corail);background:rgba(224,122,95,0.12)}
+.opt input:focus-visible+label{outline:2px solid var(--corail);outline-offset:2px}
+.opts.col{flex-direction:column}
+.opts.col .opt label{display:block}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scale .opt label{display:block;text-align:center;padding:10px 6px}
+.scale .opt label small{display:block;color:var(--gris);font-size:.78rem;line-height:1.3;margin-top:2px}
+input[type=text],textarea{width:100%;background:var(--fond);border:1px solid var(--bleu-subtil);border-radius:8px;color:var(--blanc);font-family:'DM Sans',sans-serif;font-size:.95rem;padding:11px 14px;transition:border-color .2s}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--corail)}
+textarea{min-height:96px;resize:vertical;line-height:1.6}
+.ex{margin-top:10px;font-size:.86rem;color:var(--gris)}
+.ex b{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--corail);font-weight:500;margin-right:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.autre{margin-top:10px;display:none}
+.autre.on{display:block}
+.max{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gris);margin-top:8px}
+.max.warn{color:var(--corail)}
+.actions{margin-top:40px;text-align:center}
+.cta{background:var(--corail);color:#fff;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;padding:16px 40px;border:none;border-radius:8px;cursor:pointer;transition:background .2s,transform .15s}
+.cta:hover{background:var(--corail-light);transform:translateY(-1px)}
+.cta.ghost{background:transparent;border:1px solid var(--bleu-subtil);color:var(--blanc);padding:12px 24px;font-size:.95rem}
+.cta.ghost:hover{border-color:var(--corail);background:transparent}
+.err{color:var(--corail);font-size:.9rem;margin-top:12px;min-height:1.4em}
+#fin{display:none;margin-top:40px}
+#fin.on{display:block}
+#recap{white-space:pre-wrap;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.6;background:var(--fond);border:1px solid var(--bleu-subtil);border-radius:8px;padding:18px;max-height:340px;overflow:auto;color:var(--gris);margin:16px 0}
+.fin-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.addr{font-family:'JetBrains Mono',monospace;color:var(--blanc)}
+footer{margin-top:64px;color:var(--gris);font-size:.82rem;text-align:center}
+footer .logo{font-size:1rem;margin-bottom:4px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.scale{grid-template-columns:1fr 1fr}.q{padding:20px 18px 16px}}
+.note10{display:grid;grid-template-columns:repeat(11,1fr);gap:6px}
+.note10 .opt label{display:block;text-align:center;padding:10px 0}
+.bornes{display:flex;justify-content:space-between;color:var(--gris);font-size:.8rem;margin-top:6px}
+.ligne{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--bleu-subtil)}
+.ligne:first-of-type{border-top:0}
+.ligne .opts{flex-wrap:nowrap}
+.ligne .opt label{padding:7px 11px;font-size:.86rem;white-space:nowrap}
+@media(max-width:600px){.note10{grid-template-columns:repeat(6,1fr)}.ligne{grid-template-columns:1fr}.ligne .opts{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">Evidenc<span>AI</span></div>
+  <div class="badge" id="badge">Formation IA · Benoit Gauthier · Bilan</div>
+  <div id="bonjour" class="bonjour"></div>
+  <h1>Deux journées plus tard,<br><em>où en êtes-vous ?</em></h1>
+  <p class="lead">Votre avis sur la formation, ce que vous vous sentez capable de faire, et l'outil qui vous ferait gagner du temps sur votre poste.</p>
+  <div class="meta-row">
+    <div><div class="meta-label">Durée</div><div class="meta-value">5 minutes</div></div>
+    <div><div class="meta-label">Questions</div><div class="meta-value">10, presque toutes à cocher</div></div>
+    <div><div class="meta-label">Formation</div><div class="meta-value">24/11 et 04/12/2026</div></div>
+  </div>
+  <div class="note apercu" id="apercu"><strong>Mode aperçu</strong> : ce lien sert à relire le questionnaire, les réponses ne sont pas enregistrées.</div>
+  <div class="note">Il n'y a pas de bonne ou de mauvaise réponse. <strong>Vos réponses me servent à améliorer la formation et à préparer la suite</strong> : la liste des outils souhaités sera partagée avec votre direction, pas vos notes.</div>
+
+  <div class="progress"><div class="progress-bar"><div id="bar"></div></div><div class="progress-txt" id="ptxt">0 / 10 réponses</div></div>
+
+  <form id="f" novalidate>
+
+  <section class="bloc">
+    <div class="bloc-label">01 · La formation</div>
+    <h2>Votre avis</h2>
+    <div class="q" data-q="1">
+      <div class="q-title"><span class="q-num">1</span>Ma note pour ces deux journées</div>
+      <div class="note10" data-name="note" data-type="radio"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      <div class="bornes"><span>0 : à refaire</span><span>10 : excellent</span></div>
+    </div>
+    <div class="q" data-q="2">
+      <div class="q-title"><span class="q-num">2</span>Je recommanderais cette formation à un collègue</div>
+      <div class="note10" data-name="reco" data-type="radio"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+      <div class="bornes"><span>0 : sûrement pas</span><span>10 : sans hésiter</span></div>
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="bloc-label">02 · Vous et Claude</div>
+    <h2>Ce que je sais faire aujourd'hui</h2>
+    <div class="q" data-q="3">
+      <div class="q-title"><span class="q-num">3</span>Ce que je me sens capable de faire</div>
+      <div class="q-help">Une réponse par ligne.</div>
+      <div class="ligne"><div>Bien formuler une demande</div><div class="opts" data-name="c_demande" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div><div class="ligne"><div>Créer un Projet</div><div class="opts" data-name="c_projet" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div><div class="ligne"><div>Créer un skill</div><div class="opts" data-name="c_skill" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div><div class="ligne"><div>Brancher un connecteur</div><div class="opts" data-name="c_connecteur" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div><div class="ligne"><div>Programmer une tâche</div><div class="opts" data-name="c_tache" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div><div class="ligne"><div>Construire une page (artefact)</div><div class="opts" data-name="c_page" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div><div class="ligne"><div>Vérifier une réponse avant de m'en servir</div><div class="opts" data-name="c_verifier" data-type="radio"><span>Seul</span><span>Avec un coup de main</span><span>Pas encore</span></div></div>
+    </div>
+    <div class="q" data-q="4">
+      <div class="q-title"><span class="q-num">4</span>Ce que je vais essayer dans les 15 jours</div>
+      <div class="q-help">Une phrase suffit.</div>
+      <textarea name="essai" placeholder="Je vais essayer…"></textarea>
+      <div class="ex"><b>Exemple</b>« Créer un skill pour mes comptes rendus de réunion. »</div>
+      <div class="ex"><b>Exemple</b>« Programmer chaque lundi le relevé des appels d'offres de mon secteur. »</div>
+    </div>
+    <div class="q" data-q="5">
+      <div class="q-title"><span class="q-num">5</span>Ce qui me freine encore</div>
+      <div class="q-help">Plusieurs réponses possibles.</div>
+      <div class="opts" data-name="freins" data-type="checkbox" data-autre="1">
+        <span>Le temps</span><span>Je ne sais pas par où commencer</span><span>Un doute sur les données que je peux confier</span><span>Un résultat pas assez fiable</span><span>Pas de besoin sur mon poste</span><span>Rien ne me freine</span><span>Autre</span>
+      </div>
+      <input type="text" class="autre" name="freins_autre" placeholder="Précisez">
+    </div>
+  </section>
+
+  <section class="bloc">
+    <div class="bloc-label">03 · La suite</div>
+    <h2>L'outil qui me ferait gagner du temps</h2>
+    <div class="q" data-q="6">
+      <div class="q-title"><span class="q-num">6</span>L'outil que j'aimerais avoir sur mon poste</div>
+      <div class="q-help">Décrivez-le en une ou deux phrases, sans vous demander s'il est faisable.</div>
+      <textarea name="outil" placeholder="J'aimerais un outil qui…"></textarea>
+      <div class="ex"><b>Exemple</b>« Un tableau de suivi qui se met à jour seul chaque matin. »</div>
+      <div class="ex"><b>Exemple</b>« Un contrôle automatique entre deux fichiers avant la clôture du mois. »</div>
+      <div class="ex"><b>Exemple</b>« Un mail préparé chaque soir avec le planning du lendemain. »</div>
+    </div>
+    <div class="q" data-q="7">
+      <div class="q-title"><span class="q-num">7</span>Aujourd'hui, cette tâche me prend</div>
+      <div class="grid2">
+        <div><div class="q-help">Je la fais</div><div class="opts col" data-name="freq" data-type="radio"><span>Tous les jours</span><span>Chaque semaine</span><span>Chaque mois</span><span>De temps en temps</span></div></div>
+        <div><div class="q-help">À chaque fois</div><div class="opts col" data-name="duree" data-type="radio"><span>Moins de 15 min</span><span>15 min à 1 h</span><span>1 à 3 h</span><span>Plus de 3 h</span></div></div>
+      </div>
+    </div>
+    <div class="q" data-q="8">
+      <div class="q-title"><span class="q-num">8</span>Pour cet outil, je préfère</div>
+      <div class="opts col" data-name="mode" data-type="radio">
+        <span>Le construire seul</span><span>Le construire avec un accompagnement</span><span>Qu'on me le livre prêt à l'emploi</span>
+      </div>
+    </div>
+    <div class="q" data-q="9">
+      <div class="q-title"><span class="q-num">9</span>Un process de l'entreprise qui gagnerait à être automatisé</div>
+      <div class="q-help">Au-delà de votre poste. Facultatif.</div>
+      <textarea name="process" placeholder="Je pense à…"></textarea>
+      <div class="ex"><b>Exemple</b>« Le passage des heures saisies vers la paie. »</div>
+    </div>
+    <div class="q" data-q="10">
+      <div class="q-title"><span class="q-num">10</span>Ce qui m'a manqué, et ces deux journées en trois mots</div>
+      <textarea name="manque" placeholder="Il m'a manqué…"></textarea>
+      <input type="text" name="mots" placeholder="Trois mots" style="margin-top:10px">
+    </div>
+  </section>
+
+  <div class="actions">
+    <button type="submit" class="cta" id="envoyer">Envoyer mes réponses</button>
+    <div class="err" id="err"></div>
+  </div>
+  </form>
+
+  <section id="fin">
+    <div class="bloc-label">Merci</div>
+    <h2 id="fin-titre">Vos réponses sont bien enregistrées</h2>
+    <p class="lead" id="fin-texte">Merci pour ces deux journées. Je reviens vers vous avec la suite.</p>
+    <div id="secours" style="display:none">
+      <p class="lead" style="margin-top:16px">L'enregistrement n'a pas abouti. Pour ne rien perdre, copiez vos réponses et envoyez-les à <span class="addr">stephane@commenge.net</span>.</p>
+      <div id="recap"></div>
+      <div class="fin-actions">
+        <button class="cta" id="copier" type="button">Copier mes réponses</button>
+        <a class="cta ghost" id="mail" href="#">Ouvrir un mail</a>
+      </div>
+      <div class="err" id="copie-msg"></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="logo">Evidenc<span>AI</span></div>
+    Stéphane Commenge · Pour une IA qui vous améliore. Pas qui vous remplace.
+  </footer>
+</div>
+
+<script>
+(function(){
+  var uid=0;
+  document.querySelectorAll('[data-name]').forEach(function(box){
+    var name=box.dataset.name,type=box.dataset.type;
+    Array.prototype.slice.call(box.children).forEach(function(sp){
+      var id='o'+(uid++);
+      var wrap=document.createElement('div');wrap.className='opt';
+      var inp=document.createElement('input');inp.type=type;inp.name=name;inp.id=id;
+      var lab=document.createElement('label');lab.htmlFor=id;lab.textContent=sp.textContent;
+      inp.value=sp.textContent.trim();
+      wrap.appendChild(inp);wrap.appendChild(lab);box.replaceChild(wrap,sp);
+    });
+  });
+  var form=document.getElementById('f');
+  function vals(name){return Array.prototype.slice.call(form.querySelectorAll('input[name="'+name+'"]:checked')).map(function(i){return i.value})}
+  function un(name){return vals(name)[0]||''}
+  function txt(name){var el=form.querySelector('[name="'+name+'"]');return el?el.value.trim():''}
+  document.querySelectorAll('[data-autre]').forEach(function(box){
+    var champ=box.parentNode.querySelector('.autre');
+    box.addEventListener('change',function(){champ.classList.toggle('on',vals(box.dataset.name).indexOf('Autre')>-1)});
+  });
+  var CAPS=[["c_demande", "Bien formuler une demande"], ["c_projet", "Créer un Projet"], ["c_skill", "Créer un skill"], ["c_connecteur", "Brancher un connecteur"], ["c_tache", "Programmer une tâche"], ["c_page", "Construire une page (artefact)"], ["c_verifier", "Vérifier une réponse avant de m'en servir"]];
+  function repondu(q){
+    switch(q){
+      case 1:return un('note')!=='';
+      case 2:return un('reco')!=='';
+      case 3:return CAPS.every(function(c){return un(c[0])});
+      case 4:return txt('essai');
+      case 5:return vals('freins').length;
+      case 6:return txt('outil');
+      case 7:return un('freq')&&un('duree');
+      case 8:return un('mode');
+      case 9:return txt('process');
+      case 10:return txt('manque')||txt('mots');
+    }
+  }
+  function maj(){var n=0;for(var i=1;i<=10;i++){if(repondu(i))n++}
+    document.getElementById('bar').style.width=(n/10*100)+'%';
+    document.getElementById('ptxt').textContent=n+' / 10 réponses';}
+  form.addEventListener('input',maj);form.addEventListener('change',maj);
+  function freins(){var v=vals('freins'),a=txt('freins_autre');return v.map(function(x){return x==='Autre'&&a?'Autre : '+a:x}).join(', ')}
+  function capacites(){return CAPS.map(function(c){return c[1]+' : '+(un(c[0])||'-')}).join(' ; ')}
+
+  var SUPABASE_URL='https://supabase.evidencai.com';
+  var SUPABASE_KEY='eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJzdXBhYmFzZSIsImlhdCI6MTc3NjE1MDA2MCwiZXhwIjo0OTMxODIzNjYwLCJyb2xlIjoiYW5vbiJ9.LNYYUzroE5n61tMfo1hh06y05MPAhFJ4aWbaPGhwp6k';
+  var TOKEN=new URLSearchParams(window.location.search).get('token');
+  var APERCU=!TOKEN||TOKEN==='apercu';
+  var H={'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY};
+  function sbGet(path){return fetch(SUPABASE_URL+'/rest/v1/'+path,{headers:Object.assign({'Accept-Profile':'agoria'},H)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+  function sbPost(table,data){return fetch(SUPABASE_URL+'/rest/v1/'+table,{method:'POST',headers:Object.assign({'Content-Profile':'agoria','Content-Type':'application/json','Prefer':'return=representation'},H),body:JSON.stringify(data)}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})}
+
+  var envoyer=document.getElementById('envoyer'),err=document.getElementById('err');
+  var SESSION=null,PRENOM='';
+  if(APERCU){
+    document.getElementById('apercu').classList.add('on');
+    envoyer.textContent='Voir l\'écran de fin (aperçu)';
+  }else{
+    sbGet('preformation?token=eq.'+encodeURIComponent(TOKEN)+'&select=session_id,participants(prenom)&limit=1').then(function(rows){
+      if(!rows.length){err.textContent='Ce lien n\'est pas reconnu. Vérifiez qu\'il est complet, ou écrivez à stephane@commenge.net.';envoyer.disabled=true;return}
+      SESSION=rows[0].session_id;
+      if(rows[0].participants&&rows[0].participants.prenom){PRENOM=rows[0].participants.prenom;document.getElementById('bonjour').textContent='Bonjour '+PRENOM+',';}
+    }).catch(function(){});
+  }
+  function recap(){
+    var L=['BILAN FORMATION IA : BENOIT GAUTHIER',PRENOM,''];
+    L.push('1. Note : '+(un('note')||'-')+' / 10');
+    L.push('2. Recommandation : '+(un('reco')||'-')+' / 10');
+    L.push('3. Capable de : '+capacites());
+    L.push('4. Dans les 15 jours : '+(txt('essai')||'-'));
+    L.push('5. Freins : '+(freins()||'-'));
+    L.push('6. Outil souhaité : '+(txt('outil')||'-'));
+    L.push('7. Cette tâche : '+(un('freq')||'-')+', '+(un('duree')||'-'));
+    L.push('8. Préférence : '+(un('mode')||'-'));
+    L.push('9. Process à automatiser : '+(txt('process')||'-'));
+    L.push('10. A manqué : '+(txt('manque')||'-')+' | Trois mots : '+(txt('mots')||'-'));
+    return L.join('\n');
+  }
+  function afficherFin(ok){
+    form.style.display='none';document.querySelector('.progress').style.display='none';
+    var fin=document.getElementById('fin');fin.classList.add('on');
+    if(APERCU){document.getElementById('fin-titre').textContent='Écran de fin (aperçu)';document.getElementById('fin-texte').textContent='Ici, le participant voit que ses réponses sont enregistrées. En aperçu, rien n\'est enregistré.'}
+    if(!ok){
+      document.getElementById('fin-titre').textContent='Presque fini';document.getElementById('fin-texte').textContent='';
+      var t=recap();document.getElementById('recap').textContent=t;
+      document.getElementById('mail').href='mailto:stephane@commenge.net?subject='+encodeURIComponent('Bilan formation IA')+'&body='+encodeURIComponent(t);
+      document.getElementById('secours').style.display='';
+    }
+    fin.scrollIntoView({behavior:'smooth'});
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';
+    if(APERCU){afficherFin(true);return}
+    if(un('note')===''||un('reco')===''){err.textContent='Il manque une des deux notes (questions 1 et 2).';return}
+    if(!SESSION){afficherFin(false);return}
+    envoyer.disabled=true;envoyer.textContent='Envoi…';
+    // Colonnes de agoria.satisfaction reutilisees pour le bilan LVBG :
+    // objectifs=capacites, conditions=freins, outils=outil souhaite, duree=frequence et temps,
+    // niveau=preference (seul/accompagne/livre), approfondir=process, moment_marquant=ce qui a manque,
+    // message_az=recapitulatif complet marque lvbg-bilan-2026-12
+    sbPost('satisfaction',{
+      session_id:SESSION,prenom:PRENOM,note_globale:+un('note'),nps:+un('reco'),
+      objectifs:capacites(),usage_concret:txt('essai')||null,conditions:freins()||null,
+      outils:txt('outil')||null,duree:(un('freq')||'-')+', '+(un('duree')||'-'),niveau:un('mode')||null,
+      approfondir:txt('process')||null,moment_marquant:txt('manque')||null,trois_mots:txt('mots')||null,
+      message_az:'lvbg-bilan-2026-12\n'+recap()
+    }).then(function(rows){afficherFin(rows&&rows.length>0)}).catch(function(){afficherFin(false)}).then(function(){envoyer.disabled=false;envoyer.textContent='Envoyer mes réponses'});
+  });
+  document.getElementById('copier').addEventListener('click',function(){
+    var msg=document.getElementById('copie-msg'),t=recap();
+    try{navigator.clipboard.writeText(t).then(function(){msg.textContent='Réponses copiées.'},function(){msg.textContent='Sélectionnez le texte ci-dessus et copiez-le.'})}catch(e){msg.textContent='Sélectionnez le texte ci-dessus et copiez-le.'}
+  });
+})();
+</script>
+</body>
+</html>
